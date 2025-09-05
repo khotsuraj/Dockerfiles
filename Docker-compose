@@ -1,0 +1,19 @@
+version: '3.6'
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:latest   # or gitlab/gitlab-ee:latest if you have license
+    container_name: gitlab
+    restart: always
+    hostname: gitlab.example.com
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://192.168.146.133:8085'
+        gitlab_rails['gitlab_shell_ssh_port'] = 2224
+    ports:
+      - "8085:80"       # Web UI
+      - "4430:443"       # HTTPS
+      - "2224:22"       # SSH for Git
+    volumes:
+      - /srv/gitlab/config:/etc/gitlab
+      - /srv/gitlab/logs:/var/log/gitlab
+      - /srv/gitlab/data:/var/opt/gitlab
